@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Опросник для коммерческого предложения на АВР и автозапуск дизельной электростанции. Группы нагрузок, допуски заказчика и документы приёмки.">
+  <meta name="theme-color" content="#17253f">
+  <title>Запрос цены на АВР и автозапуск ДГУ</title>
+  <style>
+    :root{font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;--dark:#17253f;--blue:#284cd3;--line:#d6deec;--soft:#516281;--bg:#f0f4fb;color:var(--dark);background:var(--bg)}
+    *{box-sizing:border-box}
+    body,h1,h2,h3,p,fieldset{margin:0}body{overflow-wrap:anywhere}
+    button,input,select,textarea{font:inherit;color:inherit;min-width:0;max-width:100%}
+    button,select,input[type="checkbox"],.check{cursor:pointer}
+    button,input,select,textarea{border-radius:11px;padding:12px 14px;border:1px solid #becae0;background:white;min-height:48px}
+    input,select,textarea{width:100%;margin-top:7px;display:block;font-weight:400;font-size:16px}
+    button{font-size:15px;font-weight:650}button:hover{background:#edf1ff}
+    button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+    button.primary:hover{background:#1538b6}
+    button:disabled{opacity:.55;cursor:default}
+    :focus-visible{outline:3px solid #da7200;outline-offset:3px}
+    :focus:not(:focus-visible){outline:none}
+    textarea{resize:vertical}
+    input::placeholder,textarea::placeholder{opacity:1;color:#66758f}
+    fieldset{border:none;padding:0;min-width:0}
+    [hidden]{display:none!important}
+    header{background:var(--dark);color:white}
+    .wrap{max-width:944px;margin:auto;padding-inline:clamp(15px,4vw,36px)}
+    .row,.bars,.stepnav,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header .wrap{padding-top:22px;padding-bottom:72px}
+    .brand,.pill,.tiny{font-weight:680;letter-spacing:.045em;font-size:12px;text-transform:uppercase}
+    .brand{display:flex;align-items:center;gap:10px;color:#c3d6fd}
+    .pill{color:#9df4dc;padding:5px 10px;border:1px solid #476075;border-radius:20px}
+    h1{font-size:clamp(30px,5.3vw,49px);line-height:1.04;letter-spacing:-.043em;margin:24px 0 12px;max-width:720px;text-wrap:balance}
+    .intro{color:#d5dff2;max-width:700px}
+    main{margin-top:-46px!important}
+    .sheet{background:#fff;box-shadow:0 12px 35px #1828450f;border-radius:22px;padding:clamp(17px,3.8vw,33px)}
+    .stepnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:26px}
+    .stepnav button{display:flex;align-items:center;gap:9px;justify-content:center;line-height:1.25;color:#364f75;background:#eef3fc;border-color:transparent;padding:10px 6px}
+    .stepnav button:hover{border-color:var(--blue)}
+    .stepnav button[aria-current="step"]{color:white;background:var(--blue)}
+    .stepnum{font-size:12px;border-radius:50%;background:#fff;color:var(--blue);font-variant-numeric:tabular-nums;width:22px;height:22px;display:grid;place-items:center;flex:none}
+    .progress{height:4px;background:var(--line);border-radius:100px;margin-bottom:23px}
+    #position{background:var(--blue);height:100%;width:25%;border-radius:100px}
+    h2{font-size:clamp(23px,3.3vw,30px);line-height:1.2;letter-spacing:-.03em}
+    h3{font-size:18px;line-height:1.32}
+    .support{margin:8px 0 21px;color:var(--soft);font-size:15px}
+    .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    label{display:block;font-size:14px;font-weight:650;min-width:0}
+    .full{grid-column:1/-1}.tiny{color:var(--blue);margin-bottom:6px}
+    .tip{padding:14px 16px;color:#24406b;background:#eff5ff;border-radius:11px;font-size:14px;margin-top:18px}
+    .bars{border-top:1px solid var(--line);padding-top:20px;margin-top:25px}
+    .bars .primary{margin-left:auto}
+    .small,.strip,footer{font-size:14px;color:var(--soft)}
+    .strip{padding:15px 3px;gap:10px;justify-content:flex-start}
+    .link{border:none;color:#2846ba;padding:4px 0;font-size:14px;background:none;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+    .strip .link{margin-right:8px}
+    .group{background:#f8faff;border:1px solid var(--line);padding:16px 18px 19px;border-radius:13px;margin-bottom:12px}
+    .group .row{margin-bottom:8px}
+    .group .link{color:#99302e}
+    .group .fields{gap:13px}
+    #add{color:var(--blue);width:100%;border:1.5px dashed #7e94dc}
+    #cap{margin-top:8px}
+    .check{display:flex;gap:13px;align-items:start;padding:13px 15px;border:1px solid var(--line);border-radius:10px;margin:9px 0}
+    .check:has(input:checked){background:#f2f6ff;border-color:#9ab2ef}
+    .check input{width:20px;height:20px;min-height:20px;accent-color:var(--blue);margin:2px 0;flex:none;padding:0}
+    .check strong{display:block;font-size:15px}
+    .check em{font-size:14px;font-style:normal;font-weight:400;color:var(--soft);display:block;margin-top:3px}
+    #requested{margin:19px 0}
+    #letter{font-size:16px;line-height:1.54;padding:16px 18px;min-height:350px;height:52vh;background:#f8faff}
+    #pending{color:#85400d;background:#fff3dc;margin:10px 0 15px}
+    .actions{gap:10px;justify-content:flex-start;margin-top:16px}
+    #status{min-height:24px;margin-top:9px}
+    footer{padding-top:15px;padding-bottom:26px;border-top:1px solid #d5deed}footer p{max-width:480px}
+    footer a{color:var(--blue);text-underline-offset:3px}
+    footer nav{display:flex;gap:14px;flex-wrap:wrap}
+    @media(max-width:650px){
+      header .wrap{padding-top:16px;padding-bottom:62px}h1{margin-top:18px}
+      .stepnav{gap:5px;margin-bottom:19px}
+      .stepnav button{flex-direction:column;gap:5px;font-size:12px;padding:8px 2px}
+      .sheet{border-radius:17px}.fields{grid-template-columns:minmax(0,1fr);gap:13px}
+      .group{padding:11px 12px 15px}.group select{padding-inline:8px}
+      .bars{gap:8px}.bars button{font-size:14px;padding:11px}
+      .actions button{flex-grow:1}.actions .primary{width:100%}
+      .progress{margin-bottom:19px}.tip{padding:12px}.strip{padding:8px 2px 18px}
+      .small,.strip,footer{font-size:13px}
+      .intro{font-size:15px}#letter{padding:12px}
+    }
+    @media(max-width:355px){.pill{display:none}.bars button{font-size:13px;padding:9px}.stepnav button{font-size:11px}.sheet{padding:13px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="row">
+        <div class="brand">
+          <svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="#9df4dc" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h16v22H7zM11 10h8m-8 5h8m-8 5h4"/></svg>
+          ДГУ · Запрос цены
+        </div>
+        <span class="pill">Без отправки</span>
+      </div>
+      <h1>АВР и автозапуск дизельного генератора</h1>
+      <p class="intro">Соберите запрос коммерческого предложения на автоматический ввод резерва. Опишите, что нужно сохранить при сбое питания и как вы хотите принять результат.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Для работы опросника включите JavaScript в браузере.</noscript>
+    <article class="sheet" id="sheet">
+      <nav class="stepnav" aria-label="Шаги опросника">
+        <button type="button" id="go0" aria-current="step"><span class="stepnum">1</span>Объект</button>
+        <button type="button" id="go1"><span class="stepnum">2</span>Нагрузки</button>
+        <button type="button" id="go2"><span class="stepnum">3</span>Приёмка</button>
+        <button type="button" id="go3"><span class="stepnum">4</span>Запрос</button>
+      </nav>
+      <div class="progress" aria-hidden="true"><div id="position"></div></div>
+      <section id="step0">
+        <h2 tabindex="-1" id="title0">Что уже есть на объекте?</h2>
+        <p class="support">Пропускайте неизвестные параметры. В запросе они останутся вопросами инженеру.</p>
+        <div class="fields">
+          <label>Объект и регион
+            <input id="place" type="text" maxlength="160" placeholder="Например, склад в Туле">
+          </label>
+          <label>Состав запроса
+            <select id="scope">
+              <option value="">Помогите определить</option>
+              <option value="full">АВР и автозапуск</option>
+              <option value="ats">Только АВР</option>
+              <option value="start">Только автозапуск</option>
+            </select>
+          </label>
+          <label>Дизельная электростанция
+            <select id="existing">
+              <option value="">Пока неизвестно</option>
+              <option value="new">Нужна новая ДГУ</option>
+              <option value="old">Уже есть ДГУ</option>
+              <option value="planned">Модель выбрана, ещё не куплена</option>
+            </select>
+          </label>
+          <label>Модель ДГУ и контроллера
+            <input id="model" type="text" maxlength="180" placeholder="По паспорту, если известно">
+          </label>
+          <label class="full">Какие источники питания и автоматика уже предусмотрены?
+            <textarea id="sources" rows="2" maxlength="650" placeholder="Например, ввод от сети, резервная ДГУ ещё не выбрана. Есть ИБП для серверной."></textarea>
+          </label>
+          <label class="full">Кто должен получать сообщения о событиях?
+            <input id="notice" type="text" maxlength="160" placeholder="Например, дежурный диспетчер. Без личных контактов">
+          </label>
+        </div>
+        <p class="tip">Уточняйте две функции отдельно. Автозапуск относится к запуску станции. АВР относится к смене источника питания. Наличие одной функции не подтверждает наличие второй.</p>
+      </section>
+      <section id="step1" hidden>
+        <h2 tabindex="-1" id="title1">Какие нагрузки нужно сохранить?</h2>
+        <p class="support">Добавьте группы потребителей. Для каждой укажите требования объекта к перерыву питания. Здесь не задаются настройки оборудования.</p>
+        <div id="groups"></div>
+        <button id="add" type="button">+ Добавить группу нагрузки</button>
+        <p id="cap" class="small" role="status"></p>
+        <p class="tip">Если перерыв недопустим, запросите отдельную оценку непрерывности питания. Автоматический ввод резерва сам по себе такого результата не гарантирует.</p>
+      </section>
+      <section id="step2" hidden>
+        <h2 tabindex="-1" id="title2">Как вы примете результат?</h2>
+        <p class="support">Отметьте, какие материалы включить в стоимость. Для остальных попросим отдельную оценку необходимости.</p>
+        <div id="requested"></div>
+        <div class="fields">
+          <label class="full">Критерии заказчика, сроки и участники приёмки
+            <textarea id="acceptance" rows="3" maxlength="900" placeholder="Например, нужен протокол фактических перерывов по группам. Участники — инженер заказчика и поставщик."></textarea>
+          </label>
+          <label class="full">Что отдельно показать в смете
+            <input id="terms" type="text" maxlength="260" placeholder="Например, доставка, выезд за город, обслуживание">
+          </label>
+        </div>
+        <p class="tip">Попросите инженера согласовать программу и критерии приёмки до заключения договора. Испытания и любые действия с электроустановкой выполняют квалифицированные специалисты.</p>
+      </section>
+      <section id="step3" hidden>
+        <h2 tabindex="-1" id="title3">Черновик для поставщика</h2>
+        <p class="support">Проверьте вводные и удалите личные данные перед передачей. Чтобы изменить текст, вернитесь к нужному шагу.</p>
+        <p class="tip" id="pending" role="status"></p>
+        <label for="letter">Запрос коммерческого предложения</label>
+        <textarea id="letter" spellcheck="false" readonly></textarea>
+        <div class="actions">
+          <button type="button" class="primary" id="copy">Скопировать запрос</button>
+          <button type="button" id="txt">Скачать TXT</button>
+          <button type="button" id="json">Скачать JSON</button>
+        </div>
+        <p id="status" role="status" class="small"></p>
+      </section>
+      <div class="bars">
+        <button type="button" id="prev" hidden>← Назад</button>
+        <button type="button" id="next" class="primary">К нагрузкам →</button>
+      </div>
+    </article>
+    <aside class="row strip">
+      <button class="link" id="example" type="button">Пример для склада</button>
+      <button class="link" id="reset" type="button">Начать заново</button>
+      <span>Оба действия заменяют текущие ответы. Данные не сохраняются после закрытия.</span>
+    </aside>
+    <footer class="row">
+      <p>Опросник «Технозиона» помогает подготовить запрос цены. Проект, условия работы и критерии приёмки согласуйте с инженером.</p>
+      <nav aria-label="Материалы Технозиона">
+        <a target="_blank" rel="noopener noreferrer" href="https://tehnozion.com/articles/avr-dizelnogo-generatora?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dgu_ats&amp;utm_content=tool_guide">Об АВР ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://tz-krd.ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dgu_ats&amp;utm_content=tool_plant">Связаться с заводом ↗</a>
+      </nav>
+    </footer>
+  </main>
+  <script id="logic">
+    'use strict';
+    const maxGroups = 12;
+    const scopes = {full:'АВР и автозапуск',ats:'Только АВР',start:'Только автозапуск'};
+    const stations = {new:'Нужна новая ДГУ',old:'Уже есть ДГУ',planned:'Модель выбрана, ещё не куплена'};
+    const priorities = {required:'Нужен резерв',managed:'Возможны ограничения по согласованию',excluded:'Резерв не требуется'};
+    const breaks = {zero:'Перерыв недопустим',specified:'Есть требование по времени',flexible:'Перерыв допустим, предел уточняется'};
+    const checks = [
+      ['scope','Матрица ответственности','Что поставляет и проверяет каждая сторона. Где проходят границы работ.'],
+      ['report','Протокол приёмки по группам','Согласованные критерии, фактические показатели, точки отсчёта времени и заключение специалиста.'],
+      ['alerts','Подтверждение оповещений','Какие события фиксируются, кто их видит и как подтверждается получение.'],
+      ['docs','Документы на оборудование','Спецификация, паспорта, подтверждение совместимости и условия гарантии.'],
+      ['service','Порядок сервисного обслуживания','Кто принимает обращение и какие сроки реакции, выезда и восстановления предусмотрены.']
+    ];
+    const clean = value => String(value ?? '').trim();
+    function lookup(map,value) {
+      if (!value) return '';
+      if (!Object.hasOwn(map,value)) throw new RangeError('Неизвестный вариант ответа');
+      return map[value];
+    }
+    function prepare(data = {}) {
+      const missing = [];
+      const notes = [];
+      const facts = [];
+      function record(label,value,question) {
+        const supplied = clean(value);
+        facts.push(label + ' — ' + (supplied || 'уточнить'));
+        if (!supplied) missing.push(question);
+      }
+      record('Объект и регион',data.place,'Какие сведения об объекте, адресе поставки и условиях размещения нужны для расчёта?');
+      record('Состав запроса',lookup(scopes,data.scope),'Какие функции уже есть и какие нужны в новой поставке?');
+      record('Статус ДГУ',lookup(stations,data.existing),'Предусмотрена ли новая или имеющаяся ДГУ?');
+      if (data.existing==='new' && !clean(data.model)) {
+        facts.push('Модель ДГУ и контроллера — запросить предложение с обоснованием');
+      } else {
+        record('Модель ДГУ и контроллера',data.model,'Какие паспорта и сведения о контроллере нужны для проверки совместимости?');
+      }
+      record('Источники и автоматика',data.sources,'Что известно о действующих источниках и имеющихся средствах резервирования?');
+      record('Оповещения',data.notice,'Какие события, каналы оповещения и ответственных согласовать?');
+      if (data.scope==='ats') notes.push('Просим подтвердить, кем обеспечивается автозапуск и входит ли проверка совместимости с ним в предложение.');
+      if (data.scope==='start') notes.push('Просим отдельно указать, кто отвечает за смену источника питания и где заканчивается поставка автозапуска.');
+      if (data.existing==='old' || data.existing==='planned') notes.push('Просим письменно подтвердить совместимость с указанной ДГУ и контроллером после изучения документации.');
+      const raw = data.groups ?? [];
+      if (!Array.isArray(raw) || raw.length>maxGroups) throw new RangeError('Допустимо до 12 групп');
+      const groups = raw.filter(row => row && ['name','priority','gap','detail'].some(key => clean(row[key]))).map((row,idx) => {
+        const tag = 'Группа ' + (idx+1);
+        const title = clean(row.name);
+        const priority = lookup(priorities,row.priority);
+        const gap = row.priority==='excluded' ? 'резерв не запрашивается' : lookup(breaks,row.gap);
+        const detail = clean(row.detail);
+        if (!title) missing.push(tag + '. Какие потребители входят в группу?');
+        if (!priority) missing.push(tag + '. Нужен ли резерв и допустимы ли ограничения?');
+        if (!gap) missing.push(tag + '. Какой перерыв питания допустим для объекта?');
+        if (row.priority!=='excluded' && row.gap==='specified' && !detail) missing.push(tag + '. Уточните требуемый предел времени и единицы измерения.');
+        if (row.priority!=='excluded' && row.gap==='zero') notes.push(tag + '. Перерыв недопустим. Просим отдельно оценить обеспечение непрерывности и предложить способ её подтверждения. Одного АВР недостаточно для такого вывода.');
+        if (row.priority==='managed') notes.push(tag + '. Просим согласовать допустимые ограничения, ответственного за их утверждение и критерии возврата к штатной работе.');
+        if (row.priority==='excluded') notes.push(tag + '. Просим подтвердить исключение этой группы из объёма резервирования.');
+        return {name:title||'уточнить',priority:priority||'уточнить',interruption:gap||'уточнить',detail};
+      });
+      if (!groups.length) missing.push('Какие группы нагрузок требуют резерва, по каким допустимы ограничения и какие перерывы допустимы?');
+      if (groups.length && groups.every(row => row.priority===priorities.excluded)) missing.push('Все группы исключены из резерва. Для каких потребителей требуется предложение?');
+      const requested = checks.filter(([id]) => (data.requested || []).includes(id)).map(([,label,desc])=>label + '. ' + desc);
+      const optional = checks.filter(([id]) => !(data.requested || []).includes(id)).map(([,label]) => label);
+      const acceptance = clean(data.acceptance);
+      if (!acceptance) missing.push('Кто участвует в приёмке, какие показатели проверяют и каким документом фиксируют результат?');
+      return {facts,groups,notes,missing,requested,optional,acceptance,terms:clean(data.terms)};
+    }
+    function letter(report) {
+      const list = rows => rows.map(x => '• '+x).join('\n');
+      const blocks = [
+        'Запрос коммерческого предложения на резервирование питания',
+        'Просим подготовить предложение по следующим вводным. По каждой функции укажите стоимость и границы ответственности.',
+        '1. Объект и запрос\n'+list(report.facts),
+        '2. Группы потребителей\n'+(report.groups.map((g,i) => (i+1)+') '+g.name+' · '+g.priority+' · '+g.interruption+(g.detail?' · '+g.detail:'')).join('\n') || 'Состав и требования предстоит согласовать.'),
+        '3. Вопросы проектировщику и поставщику\n'+list([
+          'Какие функции автозапуска и автоматического ввода резерва входят в комплект? Где это отражено в спецификации?',
+          'Как будут подтверждены совместимость, допустимые перерывы по группам и работа в предусмотренных проектом режимах?',
+          ...report.notes
+        ]),
+        '4. Приёмка и документы\n'+(report.acceptance || 'Просим предложить критерии приёмки и программу проверки для согласования с инженером заказчика.'),
+        report.requested.length?'Просим включить в расчёт\n'+list(report.requested):'',
+        report.optional.length?'Просим отдельно оценить необходимость и цену\n'+list(report.optional):'',
+        report.missing.length?'5. Что ещё нужно уточнить\n'+list(report.missing):'',
+        'Коммерческие условия\nПросим разделить цены оборудования, работ, выезда, согласованной приёмки и сервиса. Укажите НДС, исключения, сроки поставки и действия предложения, гарантию и порядок оплаты.'+(report.terms?'\nДополнительно — '+report.terms:''),
+        'Это запрос на расчёт. Проектные решения, настройки и программу испытаний согласуют специалисты.'
+      ];
+      return blocks.filter(Boolean).join('\n\n');
+    }
+  </script>
+  <script id="ui">
+    'use strict';
+    const el = id => document.getElementById(id);
+    const make = (tag,text) => {const node=document.createElement(tag);if(text)node.textContent=text;return node;};
+    const keys = ['place','scope','existing','model','sources','notice','acceptance','terms'];
+    const requests = [];
+    let parts = [];
+    let page = 0;
+    let report;
+    checks.forEach(([id,title,detail]) => {
+      const label = make('label');
+      label.className = 'check';
+      const box = make('input');
+      box.type='checkbox';
+      box.value=id;
+      const copy=make('span');
+      copy.append(make('strong',title),make('em',detail));
+      label.append(box,copy);
+      requests.push(box);
+      el('requested').append(label);
+    });
+    function updateTitles() {
+      parts.forEach(({title,remove},i) => {
+        title.textContent='Группа '+(i+1);
+        remove.setAttribute('aria-label','Удалить группу '+(i+1));
+      });
+      el('add').disabled=parts.length>=maxGroups;
+      el('cap').textContent='Групп в форме — '+parts.length+' из '+maxGroups+'. Пустые строки пропускаются.';
+    }
+    function appendGroup(source={}) {
+      if(parts.length>=maxGroups)return;
+      const card=make('section');
+      card.className='group';
+      const top=make('div');
+      top.className='row';
+      const title=make('h3');
+      const remove=make('button','Удалить');
+      remove.type='button';
+      remove.className='link';
+      top.append(title,remove);
+      const fields=make('div');
+      fields.className='fields';
+      const controls={};
+      function field(key,caption,map,placeholder) {
+        const label=make('label',caption);
+        const control=make(map?'select':'input');
+        if(map){
+          control.add(new Option('Уточнить',''));
+          for(const [code,text] of Object.entries(map))control.add(new Option(text,code));
+        }else{
+          control.type='text';
+          control.placeholder=placeholder;
+          control.maxLength=key==='name'?120:320;
+        }
+        control.value=source[key]||'';
+        label.append(control);
+        fields.append(label);
+        controls[key]=control;
+      }
+      field('name','Название группы',null,'Например, холодильники');
+      field('priority','Требование к резерву',priorities);
+      field('gap','Перерыв питания',breaks);
+      field('detail','Время с единицами или примечание',null,'По требованиям заказчика');
+      const update = () => {
+        controls.gap.disabled=controls.priority.value==='excluded';
+        if(controls.gap.disabled)controls.gap.value='';
+      };
+      controls.priority.addEventListener('change',update);
+      update();
+      card.append(top,fields);
+      el('groups').append(card);
+      const part={title,remove,controls};
+      parts.push(part);
+      remove.addEventListener('click',()=>{
+        parts=parts.filter(item=>item!==part);
+        card.remove();
+        updateTitles();
+        el('add').focus();
+      });
+      updateTitles();
+      return controls.name;
+    }
+    function gather(){
+      const data=Object.fromEntries(keys.map(key=>[key,el(key).value]));
+      data.groups=parts.map(({controls})=>Object.fromEntries(Object.entries(controls).map(([key,node])=>[key,node.value])));
+      data.requested=requests.filter(box=>box.checked).map(box=>box.value);
+      return data;
+    }
+    function showStep(index,focus=true){
+      page=index;
+      for(let i=0;i<4;i++){
+        el('step'+i).hidden=i!==index;
+        if(i===index)el('go'+i).setAttribute('aria-current','step');
+        else el('go'+i).removeAttribute('aria-current');
+      }
+      el('position').style.width=(25*(index+1))+'%';
+      el('prev').hidden=index===0;
+      el('next').hidden=index===3;
+      el('next').textContent=['К нагрузкам →','К приёмке →','Собрать запрос →',''][index];
+      if(index===3){
+        report=prepare(gather());
+        el('letter').value=letter(report);
+        el('letter').scrollTop=0;
+        el('status').textContent='';
+        el('pending').textContent=report.missing.length?'Вопросов по недостающим данным — '+report.missing.length+'. Они включены в черновик.':'Все основные поля заполнены. Попросите инженера подтвердить исходные данные.';
+      }
+      if(focus){
+        el('title'+index).focus({preventScroll:true});
+        el('sheet').scrollIntoView({block:'start'});
+      }
+    }
+    function fill(data={},focus=true){
+      keys.forEach(key=>{el(key).value=data[key]||'';});
+      requests.forEach(box=>{box.checked=(data.requested||[]).includes(box.value);});
+      parts=[];
+      el('groups').replaceChildren();
+      (data.groups||[{}]).forEach(appendGroup);
+      el('letter').value='';
+      report=undefined;
+      showStep(0,focus);
+    }
+    async function copy(){
+      const area=el('letter');
+      let ok=false;
+      try{await navigator.clipboard.writeText(area.value);ok=true;}
+      catch{
+        area.focus();
+        area.select();
+        area.setSelectionRange(0,area.value.length);
+        try{ok=Boolean(document.execCommand('copy'));}catch{}
+      }
+      el('status').textContent=ok?'Текст скопирован.':'Текст выделен. Выберите «Копировать» в меню устройства или нажмите Ctrl+C / ⌘C.';
+    }
+    function download(json){
+      const body=json?JSON.stringify(report,null,2):letter(report);
+      const a=make('a');
+      a.download='avr-request.'+(json?'json':'txt');
+      a.href=URL.createObjectURL(new Blob([body],{type:json?'application/json':'text/plain;charset=utf-8'}));
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      el('status').textContent='Подготовлен файл '+a.download+'. Если загрузка недоступна, скопируйте запрос.';
+    }
+    for(let i=0;i<4;i++) el('go'+i).addEventListener('click',()=>showStep(i));
+    el('next').addEventListener('click',()=>showStep(Math.min(3,page+1)));
+    el('prev').addEventListener('click',()=>showStep(Math.max(0,page-1)));
+    el('add').addEventListener('click',()=>appendGroup()?.focus());
+    el('copy').addEventListener('click',copy);
+    el('json').addEventListener('click',()=>download(true));
+    el('txt').addEventListener('click',()=>download(false));
+    el('reset').addEventListener('click',()=>fill());
+    el('example').addEventListener('click',()=>fill({
+      place:'Склад в Туле',scope:'full',existing:'new',sources:'Предусмотрен ввод от сети. Для учётной системы есть ИБП, характеристики уточняются.',
+      notice:'Дежурный диспетчер',groups:[
+        {name:'Учётная система',priority:'required',gap:'zero',detail:'Требования к непрерывности уточнить с ИТ-службой'},
+        {name:'Холодильное оборудование',priority:'required',gap:'specified',detail:'По требованиям заказчика не более 60 секунд, требуется проверка инженера'},
+        {name:'Зарядные посты',priority:'managed',gap:'flexible'}
+      ],requested:['scope','report','alerts','docs'],acceptance:'Согласовать с инженером заказчика документ, фиксирующий длительность перерывов по группам.',terms:'Отдельной строкой указать выезд на объект.'
+    }));
+    fill({},false);
+  </script>
+</body>
+</html>
