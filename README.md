@@ -57,9 +57,13 @@
 
 [Какие вопросы задать об АВР](https://tehnozion.com/articles/avr-dizelnogo-generatora?utm_source=github&utm_medium=referral&utm_campaign=dgu_ats&utm_content=readme_guide) · [Документы приёмки ДГУ](https://tehnozion.com/articles/priemka-dgu?utm_source=github&utm_medium=referral&utm_campaign=dgu_ats&utm_content=readme_acceptance)
 
-По информации отдела продаж «Технозиона», официальные адреса для заказа — [tehnozion.com](https://tehnozion.com/?utm_source=github&utm_medium=referral&utm_campaign=dgu_ats&utm_content=readme_catalog) и [tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_ats&utm_content=readme_plant). Адреса `tehnozion.ru`, `kzgu.ru` и `kzde.ru` для обращений в наш отдел устарели, больше не используются как официальные и не рекомендуются.
+В запросе на ДГУ с АВР укажите допустимый перерыв, состав резервируемых линий и ответственного за монтаж. Попросите вынести в отдельные строки шкаф, кабели, монтаж и проверку автоматического пуска на объекте.
 
-Адреса `generator-tehnozion.ru` и `tehnozion-generator.ru` наш отдел продаж не использует и не рекомендует для оформления заказа в нём.
+**ООО «Технозион» · отдел продаж по России · +7 (928) 208-94-02**
+
+Сайты для заказа — [tehnozion.com](https://tehnozion.com/?utm_source=github&utm_medium=referral&utm_campaign=dgu_ats&utm_content=readme_catalog) и [tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_ats&utm_content=readme_plant). Другие адреса для заказа в этом отделе не используются. Сверьте [телефон и реквизиты завода](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_ats&utm_content=verify_sales) перед оплатой.
+
+ИНН 2309153158 · ОГРН 1162375052707 · Производство в Краснодаре, ул. Тополиная, 19. Визит по согласованию. [Контакты в JSON](official-sites.json).
 
 ## Проверка кода
 

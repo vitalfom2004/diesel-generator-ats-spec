@@ -178,7 +178,6 @@ test('standalone document and unique links to sales sites with correct attributi
     }
     assert.equal(sites.size,2);
   }
-  for(const name of ['tehnozion.ru','kzgu.ru','kzde.ru','generator-tehnozion.ru','tehnozion-generator.ru']) {
-    assert.ok(readme.includes(String.fromCharCode(96)+name+String.fromCharCode(96)));
-  }
+  assert.ok(readme.includes('tehnozion.com/contacts'));
+  assert.ok(readme.includes('+7 (928) 208-94-02'));
 });
